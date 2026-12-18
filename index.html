@@ -481,6 +481,9 @@ box_jump:{n:"Box jump",g:"Cardio",t:"Poids du corps",m:"Box de saut",an:{a:'f',x
 for(const[k,e]of Object.entries(MORE)){const base=e.a?EX[e.a]:null;const o={};if(base)for(const kk of AK)if(base[kk]!==undefined)o[kk]=base[kk];EX[k]={...o,...e}}
 
 
+/* 3 séries par exercice de muscu (la boxe et le cardio gardent leurs rounds) */
+const KEEP=e=>['Boxe','Cardio'].includes(EX[e]?.g);
+for(const[k,e]of Object.entries(EX))if(+e.sr>3&&!KEEP(k))e.sr="3";
 /* ---------- Programme par défaut ---------- */
 const it=(ex,sr,rp,rest)=>({ex,sets:+(sr||EX[ex].sr),reps:rp||EX[ex].rp,rest:rest||EX[ex].rest});
 const DEFAULT=()=>({sessions:[
@@ -491,30 +494,30 @@ const DEFAULT=()=>({sessions:[
 ]});
 /* Ma grosse séance de la semaine : full body + boxe + cardio (~1h45-2h) */
 const XXL=()=>({id:"X",name:"Full body XXL — muscu + boxe + cardio",day:"Vendredi",items:[
- it("rower",1,"5",60),it("squat",4,"6-8",120),it("bench",4,"6-8",120),it("pullup",3,"6-10",90),it("rdl",3,"8-10",90),it("ohp",3,"8-10",75),
+ it("rower",1,"5",60),it("squat",3,"6-8",120),it("bench",3,"6-8",120),it("pullup",3,"6-10",90),it("rdl",3,"8-10",90),it("ohp",3,"8-10",75),
  it("cable_row",3,"10-12",60),it("lateral",3,"12-15",40),it("curl_bar",2,"8-12",45),it("overhead_ext",2,"10-12",45),it("hanging_leg",3,"10-15",40),
  it("rope",2,"3",45),it("ring_shadow",2,"3",45),it("bag",4,"3",60),it("uppercut_bag",2,"2",45),it("incline_walk",1,"10",0)]});
-function MIGRATE(id){if(U.mig2)return;U.mig2=1;if(!U.plan.sessions.some(x=>x.id==='X')){const c=U.plan.sessions.find(x=>x.id==='C');if(c&&c.day==='Vendredi')c.day='';U.plan.sessions.push(XXL())}LS.set('u_'+id,U)}
+function MIGRATE(id){if(!U.mig3){U.mig3=1;for(const ss of U.plan.sessions)if(!ss.custom||ss.tpl)for(const i of ss.items)if(+i.sets>3&&!KEEP(i.ex))i.sets=3;LS.set('u_'+id,U)}if(U.mig2)return;U.mig2=1;if(!U.plan.sessions.some(x=>x.id==='X')){const c=U.plan.sessions.find(x=>x.id==='C');if(c&&c.day==='Vendredi')c.day='';U.plan.sessions.push(XXL())}LS.set('u_'+id,U)}
 /* Séances toutes prêtes */
 const T=(id,name,desc,arr)=>({id,name,desc,items:arr.map(a=>it(...a))});
 const TEMPLATES=[
  {cat:"Full body",list:[
   T("fb_xxl","Full body XXL — muscu + boxe + cardio","1h45-2h · tout le corps en lourd, ~30 min de boxe, cardio doux pour finir",XXL().items.map(i=>[i.ex,i.sets,i.reps,i.rest])),
   T("fb_mach","Full body machines","Hammer Strength / Life Fitness, idéal pour bien sentir les muscles",[["legpress",3,"10-12",90],["chest",3,"8-12",90],["pulldown_machine",3,"8-12",90],["shoulder_machine",3,"10-12",75],["leg_curl_lying",3,"10-12",60],["row",3,"10-12",75],["triceps_machine",2,"12",45],["preacher",2,"10-12",45],["crunch_machine",3,"12-15",45]]),
-  T("fb_free","Full body poids libres","Barre et haltères, pour la force",[["squat",4,"6-8",150],["bench",4,"6-8",150],["barbell_row",4,"8-10",120],["military",3,"6-8",120],["rdl",3,"8-10",120],["curl_bar",3,"8-12",60],["skullcrusher",3,"10-12",60],["plank",3,"45",45]]),
+  T("fb_free","Full body poids libres","Barre et haltères, pour la force",[["squat",3,"6-8",150],["bench",3,"6-8",150],["barbell_row",3,"8-10",120],["military",3,"6-8",120],["rdl",3,"8-10",120],["curl_bar",3,"8-12",60],["skullcrusher",3,"10-12",60],["plank",3,"45",45]]),
   T("fb_express","Full body express","Quand tu as peu de temps",[["goblet",3,"10-12",60],["bench_db",3,"8-12",75],["latpull",3,"10-12",60],["arnold",3,"10-12",60],["hipthrust",3,"10-12",60],["mountain",2,"30",30]]),
   T("fb_box","Full body + boxe","Muscu puis 20 min de boxe",[["squat",3,"8",120],["incline",3,"8-12",90],["pullup",3,"6-10",90],["ohp",3,"10",75],["hammer",2,"12",45],["shadow",2,"2",45],["bag",4,"2",60],["hook",2,"2",60]])]},
  {cat:"Haut / bas",list:[
-  T("ub","Haut du corps","Pecs, dos, épaules, bras",[["bench",4,"6-8",120],["barbell_row",4,"8-10",90],["incline",3,"8-12",90],["latpull",3,"10-12",75],["lateral",3,"12-15",45],["facepull",3,"15",45],["curl",3,"10-12",45],["pushdown",3,"10-12",45]]),
-  T("lb","Bas du corps + abdos","Cuisses, fessiers, mollets, abdos",[["squat",4,"6-8",150],["rdl",3,"8-10",120],["legpress",3,"10-12",90],["leg_curl_lying",3,"10-12",60],["legext",2,"12-15",60],["calf",4,"12-15",45],["hanging_leg",3,"10-15",45]])]},
+  T("ub","Haut du corps","Pecs, dos, épaules, bras",[["bench",3,"6-8",120],["barbell_row",3,"8-10",90],["incline",3,"8-12",90],["latpull",3,"10-12",75],["lateral",3,"12-15",45],["facepull",3,"15",45],["curl",3,"10-12",45],["pushdown",3,"10-12",45]]),
+  T("lb","Bas du corps + abdos","Cuisses, fessiers, mollets, abdos",[["squat",3,"6-8",150],["rdl",3,"8-10",120],["legpress",3,"10-12",90],["leg_curl_lying",3,"10-12",60],["legext",2,"12-15",60],["calf",3,"12-15",45],["hanging_leg",3,"10-15",45]])]},
  {cat:"Par muscles",list:[
-  T("dos_bi","Dos + biceps","Largeur et épaisseur du dos, gros bras",[["pullup",4,"6-10",120],["barbell_row",4,"8-10",90],["pulldown_close",3,"10-12",75],["cable_row",3,"10-12",75],["pullover",2,"12-15",60],["curl_bar",3,"8-12",60],["incline_curl",3,"10-12",45],["hammer",3,"12",45]]),
-  T("pec_tri","Pecs + triceps","Pectoraux complets et triceps",[["bench",4,"6-8",120],["incline",3,"8-12",90],["chest",3,"10-12",75],["cable_fly",3,"12-15",60],["dips",3,"8-12",75],["skullcrusher",3,"10-12",60],["pushdown",3,"12-15",45]]),
-  T("jambes","Jambes complètes","Quadriceps, ischios, fessiers, mollets",[["squat",4,"6-8",150],["hack",3,"8-12",120],["rdl",3,"8-10",120],["bulgarian",3,"10",75],["leg_curl_lying",3,"10-12",60],["legext",3,"12-15",60],["hipthrust",3,"10-12",75],["calf",4,"12-15",45]]),
-  T("epaules","Épaules","Épaules larges et solides",[["military",4,"6-8",120],["arnold",3,"10-12",75],["lateral",4,"12-15",45],["cable_lateral",3,"12-15",45],["rear_delt",3,"15",45],["facepull",3,"15",45],["shrug",3,"12",60]]),
-  T("bras","Bras (biceps + triceps)","Enchaîne biceps et triceps",[["curl_bar",4,"8-12",60],["skullcrusher",4,"8-12",60],["preacher",3,"10-12",45],["overhead_ext",3,"10-12",45],["hammer",3,"12",45],["pushdown",3,"12-15",45],["cable_curl",2,"15",45]]),
-  T("push","Push : pecs, épaules, triceps","Les muscles qui poussent",[["bench",4,"6-8",120],["military",3,"8",120],["incline_machine",3,"10-12",75],["lateral",4,"12-15",45],["dips",3,"8-12",75],["pushdown",3,"12-15",45]]),
-  T("pull","Pull : dos, arrière d'épaules, biceps","Les muscles qui tirent",[["deadlift",3,"5",180],["pullup",4,"6-10",120],["tbar",3,"8-10",90],["cable_row",3,"10-12",75],["rear_delt",3,"15",45],["curl_bar",3,"8-12",60],["hammer",2,"12",45]])]},
+  T("dos_bi","Dos + biceps","Largeur et épaisseur du dos, gros bras",[["pullup",3,"6-10",120],["barbell_row",3,"8-10",90],["pulldown_close",3,"10-12",75],["cable_row",3,"10-12",75],["pullover",2,"12-15",60],["curl_bar",3,"8-12",60],["incline_curl",3,"10-12",45],["hammer",3,"12",45]]),
+  T("pec_tri","Pecs + triceps","Pectoraux complets et triceps",[["bench",3,"6-8",120],["incline",3,"8-12",90],["chest",3,"10-12",75],["cable_fly",3,"12-15",60],["dips",3,"8-12",75],["skullcrusher",3,"10-12",60],["pushdown",3,"12-15",45]]),
+  T("jambes","Jambes complètes","Quadriceps, ischios, fessiers, mollets",[["squat",3,"6-8",150],["hack",3,"8-12",120],["rdl",3,"8-10",120],["bulgarian",3,"10",75],["leg_curl_lying",3,"10-12",60],["legext",3,"12-15",60],["hipthrust",3,"10-12",75],["calf",3,"12-15",45]]),
+  T("epaules","Épaules","Épaules larges et solides",[["military",3,"6-8",120],["arnold",3,"10-12",75],["lateral",3,"12-15",45],["cable_lateral",3,"12-15",45],["rear_delt",3,"15",45],["facepull",3,"15",45],["shrug",3,"12",60]]),
+  T("bras","Bras (biceps + triceps)","Enchaîne biceps et triceps",[["curl_bar",3,"8-12",60],["skullcrusher",3,"8-12",60],["preacher",3,"10-12",45],["overhead_ext",3,"10-12",45],["hammer",3,"12",45],["pushdown",3,"12-15",45],["cable_curl",2,"15",45]]),
+  T("push","Push : pecs, épaules, triceps","Les muscles qui poussent",[["bench",3,"6-8",120],["military",3,"8",120],["incline_machine",3,"10-12",75],["lateral",3,"12-15",45],["dips",3,"8-12",75],["pushdown",3,"12-15",45]]),
+  T("pull","Pull : dos, arrière d'épaules, biceps","Les muscles qui tirent",[["deadlift",3,"5",180],["pullup",3,"6-10",120],["tbar",3,"8-10",90],["cable_row",3,"10-12",75],["rear_delt",3,"15",45],["curl_bar",3,"8-12",60],["hammer",2,"12",45]])]},
  {cat:"Boxe, cardio, abdos",list:[
   T("boxe","Boxe + cardio","Espace boxe de Pessac ou ring de Mérignac",[["rope",3,"3",60],["ring_shadow",3,"3",60],["bag",5,"3",60],["uppercut_bag",2,"2",60],["slips",2,"2",45],["sprawl",3,"30",30]]),
   T("cardio","Cardio / cross-training","Circuit pour le souffle",[["rower",1,"8",60],["kb_swing",4,"15",45],["battle_rope",4,"30",45],["box_jump",3,"6",60],["farmer",3,"40",60],["slam",3,"12",45],["bike",1,"8",0]]),
@@ -1299,7 +1302,7 @@ document.addEventListener('click',async e=>{
   if(b.id==='kSave'){const k=$('pKey').value.trim();if(!/^sk-ant-/.test(k)){toast('La clé doit commencer par sk-ant-');return}U.settings.apiKey=k;U.settings.ai=true;save();toast('Coach IA activé');render();return}
   if(b.id==='kDel'){U.settings.apiKey='';save();render();return}
   if(b.id==='exp'){let photos=[];if($('expPh').checked){await loadPhotos();photos=await Promise.all(PH.map(p=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r({date:p.date,pose:p.pose,data:fr.result});fr.readAsDataURL(p.blob)})))}
-    U.settings.lastBackup=today();save();download(`sport-${accName(cur).toLowerCase().replace(/\W+/g,'-')}-${today()}.json`,{app:'pessac-forge',name:accName(cur),date:today(),data:{...U,settings:{...U.settings,apiKey:''}},photos});return}
+    U.settings.lastBackup=today();save();download(`sport-${accName(cur).toLowerCase().replace(/\W+/g,'-')}-${today()}.json`,{app:'sport',name:accName(cur),date:today(),data:{...U,settings:{...U.settings,apiKey:''}},photos});return}
   if(b.id==='logout'||b.id==='lockB'){lockNow();return}
   if(b.id==='delAcc'){if(d.c!=='1'){d.c='1';b.textContent='Confirmer : tout sera effacé';return}for(const p of PH)await phDel(p.id).catch(()=>{});LS.del('u_'+cur);accounts=accounts.filter(a=>a.id!==cur);LS.set('accounts',accounts);logout();return}
 });
