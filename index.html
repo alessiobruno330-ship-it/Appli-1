@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pessac Forge</title>
+<title>Sport</title>
 <meta name="description" content="Programme muscu + boxe, séances, suivi des progrès, nutrition et coach.">
-<meta name="theme-color" content="#15171b">
+<meta name="theme-color" content="#0b0c0f">
+<meta name="apple-mobile-web-app-title" content="Sport">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -141,14 +142,96 @@ button.lk{background:none;padding:0;min-height:0;text-align:left;font-weight:600
 .pkBar{position:sticky;bottom:-16px;background:var(--card);padding:12px 0;display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--line)}
 .guide ol{padding-left:1.2em;margin:.4em 0}.guide li{margin:6px 0}
 .bi label{font-size:13px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ================= Thème « Sport » ================= */
+:root{color-scheme:dark;--bg:#0b0c0f;--card:#15171c;--card2:#1d2027;--ink:#f5f3ef;--mut:#8f95a1;--line:rgba(255,255,255,.08);--red:#ff5a36;--red2:#ff6b47;--sand:#23262e;--ok:#3ddc84;--grad:linear-gradient(135deg,#ff7a3d 0%,#ff3d5a 100%);--glow:0 8px 28px rgba(255,80,60,.35);--r:20px}
+body{background:radial-gradient(1200px 500px at 85% -10%,rgba(255,90,54,.13),transparent 60%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+h1,h2{letter-spacing:.2px}h2{margin-bottom:4px}
+input,select,textarea{background:var(--card2);border:1px solid transparent;border-radius:14px;transition:border-color .15s,background .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;background:#20242c}
+button{border-radius:14px;background:var(--sand);transition:transform .12s,filter .15s,background .15s}
+button:active:not(:disabled){transform:scale(.96)}
+button.p{background:var(--grad);box-shadow:var(--glow)}
+button.g{border:1px solid rgba(255,255,255,.14)}
+button.s{border-radius:12px}
+header.top{background:rgba(11,12,15,.72);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);position:sticky;top:0;z-index:6;border-bottom:1px solid var(--line)}
+.logo{font-size:30px;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.logo{margin-right:auto}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;box-shadow:var(--glow)}
+.logo i svg{width:20px;height:20px}
+#me,#lockB{background:var(--card2);border-radius:99px;min-height:38px;padding:0 14px}
+nav.tabs{background:transparent;border:0;position:static}
+nav.tabs .wrap{padding-block:8px}
+nav.tabs a{border-radius:99px;padding:8px 14px;color:var(--mut)}
+nav.tabs a.on{background:var(--grad);color:#fff}
+/* barre du bas (téléphone) */
+.bnav{display:none}
+@media(max-width:820px){
+ nav.tabs{display:none}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;background:rgba(22,24,30,.82);backdrop-filter:saturate(1.6) blur(20px);-webkit-backdrop-filter:saturate(1.6) blur(20px);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+ .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;color:var(--mut);text-decoration:none;font-size:11px;font-weight:600;background:none;min-height:0;border-radius:18px}
+ .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .bnav .on{color:#fff;background:rgba(255,90,54,.16)}.bnav .on svg{stroke:var(--red2)}
+ section.view{padding-bottom:200px}
+ button,input{scroll-margin-bottom:190px}
+ .rest{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+.sheet{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet>div{width:min(560px,100%);background:var(--card);border-radius:26px 26px 0 0;padding:10px 16px calc(24px + env(safe-area-inset-bottom));border:1px solid var(--line);animation:up .22s cubic-bezier(.2,.9,.3,1)}
+.sheet .hd{width:40px;height:5px;border-radius:9px;background:#3a3e47;margin:4px auto 14px}
+.sheet .gridS{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sheet a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border-radius:18px;background:var(--card2);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.sheet a span{font-size:26px}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
+/* accueil */
+.hero{background:none;color:#fff}
+.hero .wrap{padding-block:16px 0}
+.hero .wrap>div:first-child{background:var(--grad);border-radius:28px;padding:22px 20px;box-shadow:0 20px 50px rgba(255,70,60,.28);position:relative;overflow:hidden}
+.hero .wrap>div:first-child::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero .wrap>div:first-child>*{position:relative;z-index:1}
+.hero p{color:rgba(255,255,255,.9)}
+.hero svg{border-radius:28px;max-height:280px}
+.hero button.p{background:#fff;color:#e8332f;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.hero button.g{border-color:rgba(255,255,255,.5)}
+.hero .chips span{background:rgba(0,0,0,.18);backdrop-filter:blur(4px)}
+.strip div{background:rgba(0,0,0,.16);border-radius:12px;padding:6px 0}
+.strip .td{outline:2px solid #fff}.strip .dn{background:#fff;color:#e8332f}
+/* cartes */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid{gap:12px}
+.ex{border-top:1px solid var(--line);padding:8px 0}
+.ex svg,.lib svg,.dlg svg.big,.hero svg,svg[data-ex]{background:radial-gradient(120% 90% at 50% 20%,#232731,#101216)!important}
+.ex svg{border-radius:12px}
+.lib svg{border-radius:16px}
+.lib .card{transition:transform .15s,border-color .15s}.lib .card:active{transform:scale(.98)}
+.tag{color:var(--red2);text-transform:uppercase;letter-spacing:.6px;font-size:11px}
+.chips span{background:var(--card2)}
+.filters button{border-radius:99px;background:var(--card2)}
+.filters button.on{background:var(--ink);color:#0b0c0f}
+.stat b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigT{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.bigT.rest{background:none;color:var(--ok)}
+.meter{background:var(--card2)}.meter i,.bar i{background:var(--grad)}
+.set button.done{background:var(--ok);color:#0b0c0f}
+.rest{background:rgba(22,24,30,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px}
+.rest b{color:var(--red2)}
+dialog{border:1px solid var(--line);border-radius:26px}
+.toast{background:#fff;color:#0b0c0f;border-radius:99px;font-weight:600;top:calc(70px + env(safe-area-inset-top));box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.msg.u{background:var(--grad);color:#fff;border-radius:18px 18px 4px 18px}.msg.a{border-radius:18px 18px 18px 4px}
+.acc{border:1px solid var(--line)}
+.plates{background:var(--card2)}.plates i{background:var(--grad)}
+.badges div{border-radius:16px}.badges div.ok{border-color:rgba(255,90,54,.6);background:linear-gradient(135deg,rgba(255,122,61,.12),rgba(255,61,90,.08))}
+.pkC{background:var(--card2)}.pk .sel .pkC{background:var(--grad)}.pk .card.sel{outline:2px solid var(--red)}
+/* connexion */
+.login{background:radial-gradient(900px 500px at 50% -10%,rgba(255,90,54,.35),transparent 65%),var(--bg)}
+.login .card{border-radius:28px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.login h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-size:52px;letter-spacing:1px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="loginScreen" class="login" hidden></div>
 <div id="app" hidden>
 <header class="top"><div class="wrap">
-  <div class="logo">PESSAC <b>FORGE</b></div>
+  <div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></i>SPORT</div>
   <button id="lockB" class="s" aria-label="Verrouiller" hidden>🔒</button><button id="me" class="s" onclick="location.hash='profil'">Profil</button>
 </div></header>
 <nav class="tabs"><div class="wrap" id="tabs">
@@ -169,6 +252,8 @@ button.lk{background:none;padding:0;min-height:0;text-align:left;font-weight:600
 <section class="view" id="v-creer" hidden></section>
 </main>
 </div>
+<nav class="bnav" id="bnav"><a href="#accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a><a href="#seance"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span>Séance</span></a><a href="#programme"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Programme</span></a><a href="#exercices"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Exercices</span></a><button id="moreB" type="button"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>Plus</span></button></nav>
+<div class="sheet" id="sheet" hidden><div><div class="hd"></div><div class="gridS"><a href="#progres"><span>📈</span>Progrès</a><a href="#nutrition"><span>🍗</span>Nutrition</a><a href="#coach"><span>💬</span>Coach</a><a href="#photos"><span>📸</span>Photos</a><a href="#outils"><span>⏱️</span>Outils</a><a href="#profil"><span>👤</span>Profil</a></div></div></div>
 <dialog id="dlg"><div class="dlg" id="dlgIn"></div></dialog>
 <div class="rest" id="rest"><span>Repos</span><b id="restT">1:30</b><button class="s" id="restM">−15s</button><button class="s" id="restP">+15s</button><button class="s p" id="restX">Passer</button></div>
 <div class="toast" id="toast"></div>
@@ -201,8 +286,8 @@ const lerpP=(A,B,k)=>{const o={};for(const key of new Set([...Object.keys(A),...
 const ln=(a,b,w,c)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 function draw(svg,ex,k){
   const A=ex.A,B=ex.B,p=lerpP(A,B,k),j=solve(p,ex.an||{a:'f'});
-  const back='#8a8f98',fr='#f1ede6',acc='#e8392b';
-  let s=`<line x1="0" y1="${G}" x2="160" y2="${G}" stroke="#2f333b" stroke-width="2"/>`;
+  const back='#7d838e',fr='#f5f3ef',acc='#ff5a36';
+  let s=`<line x1="0" y1="${G}" x2="160" y2="${G}" stroke="#2c3039" stroke-width="2"/>`;
   const eq=ex.eq||'';
   if(eq.includes('bench'))s+=`<rect x="${(ex.an.p[0]-46)}" y="${ex.an.p[1]+3}" width="58" height="6" rx="2" fill="#3a3f48"/><line x1="${ex.an.p[0]-30}" y1="${ex.an.p[1]+9}" x2="${ex.an.p[0]-30}" y2="${G}" stroke="#3a3f48" stroke-width="4"/><line x1="${ex.an.p[0]}" y1="${ex.an.p[1]+9}" x2="${ex.an.p[0]}" y2="${G}" stroke="#3a3f48" stroke-width="4"/>`;
   if(eq.includes('seat')){const h=ex.an.p;s+=`<rect x="${h[0]-14}" y="${h[1]+4}" width="22" height="6" rx="2" fill="#3a3f48"/><line x1="${h[0]-4}" y1="${h[1]+10}" x2="${h[0]-4}" y2="${G}" stroke="#3a3f48" stroke-width="4"/>`}
@@ -460,9 +545,9 @@ function showLogin(){
   $('app').hidden=true;const L=$('loginScreen');L.hidden=false;
   if(!accounts.length)loginMode='new';
   if(loginMode==='pin'){const a=accounts.find(x=>x.id===pickId);
-    L.innerHTML=`<div class="card"><h1 style="color:var(--red2)">Pessac Forge</h1><h2>Salut ${esc(a.name)} 🔒</h2><label>Code PIN<input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></label><button class="p" id="pinGo">Déverrouiller</button>${accounts.length>1?'<button class="g" id="back">Retour</button>':''}</div>`;setTimeout(()=>$('pinIn')?.focus(),50);return}
+    L.innerHTML=`<div class="card"><h1 style="color:var(--red2)">Sport</h1><h2>Salut ${esc(a.name)} 🔒</h2><label>Code PIN<input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></label><button class="p" id="pinGo">Déverrouiller</button>${accounts.length>1?'<button class="g" id="back">Retour</button>':''}</div>`;setTimeout(()=>$('pinIn')?.focus(),50);return}
   if(loginMode==='new'){
-    L.innerHTML=`<div class="card"><h1 style="color:var(--red2)">Pessac Forge</h1><p class="hint">Configure ton appli. Tout reste sur ton téléphone, rien n'est envoyé ailleurs.</p>
+    L.innerHTML=`<div class="card"><h1 style="color:var(--red2)">Sport</h1><p class="hint">Configure ton appli. Tout reste sur ton téléphone, rien n'est envoyé ailleurs.</p>
     <label>Prénom<input id="nName" autocomplete="given-name"></label>
     <div class="form2"><label>Âge<input id="nAge" inputmode="numeric" placeholder="ex. 19"></label><label>Sexe<select id="nSex"><option value="H">Homme</option><option value="F">Femme</option></select></label>
     <label>Taille (cm)<input id="nH" inputmode="numeric" value="186"></label><label>Poids (kg)<input id="nW" inputmode="decimal" value="68.2"></label></div>
@@ -470,7 +555,7 @@ function showLogin(){
     <label>Code PIN pour verrouiller l'appli et tes photos (facultatif, 4 à 6 chiffres)<input id="nPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></label>
     <button class="p" id="create">C'est parti</button>${accounts.length?'<button class="g" id="back">Retour</button>':''}
     <label class="hint" style="font-weight:500">Tu as une sauvegarde ? <input type="file" id="impFile" accept=".json,application/json"></label></div>`;return}
-  L.innerHTML=`<div class="card"><h1 style="color:var(--red2)">Pessac Forge</h1><p class="hint">Qui s'entraîne ?</p>
+  L.innerHTML=`<div class="card"><h1 style="color:var(--red2)">Sport</h1><p class="hint">Qui s'entraîne ?</p>
   ${accounts.map(a=>`<div class="acc"><b>${esc(a.name)}</b>${a.pin?'<span class="hint">PIN</span>':''}<button class="p s" data-acc="${esc(a.id)}">Entrer</button></div>`).join('')}
   </div>`;
 }
@@ -520,12 +605,14 @@ function render(){
   const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
   for(const n of VIEWS)$('v-'+n).hidden=n!==v;
   for(const a of $('tabs').querySelectorAll('a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v);
+  for(const a of $('bnav').querySelectorAll('a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v);$('moreB').classList.toggle('on',['progres','nutrition','photos','outils','coach','profil'].includes(v));$('sheet').hidden=true;
   $('hero').hidden=v!=='accueil';
   if(v==='accueil')renderHero();
   ({accueil:renderHome,seance:renderSeance,programme:renderProg,exercices:renderLib,nutrition:renderNutri,progres:renderProgres,coach:renderCoach,photos:renderPhotos,outils:renderOutils,profil:renderProfil,creer:renderBuilder})[v]();
   for(const s of document.querySelectorAll(`#v-${v} svg[data-ex], #hero svg[data-ex]`))animate(s,s.dataset.ex);
 }
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+document.addEventListener('click',e=>{if(e.target.closest('#moreB')){$('sheet').hidden=!$('sheet').hidden;return}if(e.target.id==='sheet')$('sheet').hidden=true});
 
 function renderHero(){
   const n=todaySession(),wc=thisWeekCount(),t=targets();
@@ -760,7 +847,7 @@ function aiContext(){
   const p=U.profile,t=targets();
   const prog=U.plan.sessions.map(s=>s.name+': '+s.items.map(i=>`${EX[i.ex]?.n} ${i.sets}x${i.reps}`).join(', ')).join('\n');
   const recent=U.logs.slice(-5).map(l=>l.date+' '+l.name+': '+l.items.filter(i=>i.sets.some(s=>s.done)).map(i=>EX[i.ex]?.n+' '+i.sets.filter(s=>s.done).map(s=>s.reps+'x'+(s.kg||0)+'kg').join('/')).join('; ')).join('\n');
-  return`Tu es le coach de musculation et de boxe de l'application Pessac Forge. Réponds en français, de façon concrète, chaleureuse et courte (moins de 200 mots), avec des listes quand c'est utile. Tu ne poses pas de diagnostic médical : en cas de douleur, conseille d'arrêter et de consulter.
+  return`Tu es le coach de musculation et de boxe de l'application Sport. Réponds en français, de façon concrète, chaleureuse et courte (moins de 200 mots), avec des listes quand c'est utile. Tu ne poses pas de diagnostic médical : en cas de douleur, conseille d'arrêter et de consulter.
 Profil : ${p.sex==='F'?'femme':'homme'}, ${p.age} ans, ${p.height} cm, ${curWeight()} kg, niveau ${p.level}. Gabarit fin et longiligne, objectif : prendre du muscle sur tout le corps. Cibles : ${t.kcal} kcal, ${t.prot} g de protéines par jour.
 Salle : On Air Pessac (machines Hammer Strength et Life Fitness, barres Eleiko, street workout, espace boxe/MMA avec sacs).
 Programme :\n${prog}\nDernières séances :\n${recent||'aucune'}\nPoids récents : ${U.weights.slice(-5).map(w=>w.date+' '+w.kg+'kg').join(', ')||'—'}`;
@@ -1212,7 +1299,7 @@ document.addEventListener('click',async e=>{
   if(b.id==='kSave'){const k=$('pKey').value.trim();if(!/^sk-ant-/.test(k)){toast('La clé doit commencer par sk-ant-');return}U.settings.apiKey=k;U.settings.ai=true;save();toast('Coach IA activé');render();return}
   if(b.id==='kDel'){U.settings.apiKey='';save();render();return}
   if(b.id==='exp'){let photos=[];if($('expPh').checked){await loadPhotos();photos=await Promise.all(PH.map(p=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r({date:p.date,pose:p.pose,data:fr.result});fr.readAsDataURL(p.blob)})))}
-    U.settings.lastBackup=today();save();download(`pessac-forge-${accName(cur).toLowerCase().replace(/\W+/g,'-')}-${today()}.json`,{app:'pessac-forge',name:accName(cur),date:today(),data:{...U,settings:{...U.settings,apiKey:''}},photos});return}
+    U.settings.lastBackup=today();save();download(`sport-${accName(cur).toLowerCase().replace(/\W+/g,'-')}-${today()}.json`,{app:'pessac-forge',name:accName(cur),date:today(),data:{...U,settings:{...U.settings,apiKey:''}},photos});return}
   if(b.id==='logout'||b.id==='lockB'){lockNow();return}
   if(b.id==='delAcc'){if(d.c!=='1'){d.c='1';b.textContent='Confirmer : tout sera effacé';return}for(const p of PH)await phDel(p.id).catch(()=>{});LS.del('u_'+cur);accounts=accounts.filter(a=>a.id!==cur);LS.set('accounts',accounts);logout();return}
 });

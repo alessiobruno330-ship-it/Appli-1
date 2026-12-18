@@ -1,4 +1,4 @@
-# Pessac Forge : muscu + boxe
+# Sport : muscu + boxe
 
 Appli d'entraînement autonome, sans serveur. Elle marche aussi sans internet une fois installée.
 
